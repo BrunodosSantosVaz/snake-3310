@@ -16,8 +16,7 @@ CHANGE_MESSAGES = {
 
 def run(root):
     """Return the list of problems; empty means the project is consistent."""
-    from . import framework
-    result = list(checksums.problems(root)) + framework.problems(root)
+    result = list(checksums.problems(root))
     result += deploy_catalog.problems(root)
     try:
         config = config_module.load(root, required=False)

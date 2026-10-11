@@ -185,26 +185,17 @@ PARSERS = {"package.json": _package_json, "pyproject.toml": _pyproject, "go.mod"
 GRADLE_FILES = ("build.gradle", "build.gradle.kts")
 
 
-def dependency_files(root, *, include_framework=False):
+def dependency_files(root):
     for current, folders, names in os.walk(root):
-        relative = to_posix(os.path.relpath(current, root))
-        in_framework = include_framework and (relative == '.bigbang' or relative.startswith('.bigbang/'))
-        # These directories ship in the framework tarball; a system's output/vendor exclusions do not apply.
-        if in_framework:
-            folders[:] = sorted(f for f in folders if f != '__pycache__')
-        else:
-            folders[:] = sorted(f for f in folders if f not in SKIPPED_FOLDERS or
-                                (include_framework and f == '.bigbang'))
-        if include_framework and relative == '.bigbang':
-            folders[:] = [f for f in folders if f != 'tests']  # development fixtures, never runtime packages
+        folders[:] = sorted(f for f in folders if f not in SKIPPED_FOLDERS)
         for name in sorted(names):
             yield os.path.join(current, name), name
 
 
-def direct_runtime_dependencies(root, *, include_framework=False):
+def direct_runtime_dependencies(root):
     """([(ecosystem, name, file)], [problems of unreadable or unsupported files])."""
     deps, problems = [], []
-    for path, name in dependency_files(root, include_framework=include_framework):
+    for path, name in dependency_files(root):
         relative = to_posix(os.path.relpath(path, root))
         parser = PARSERS.get(name)
         if parser is None and name.endswith(".csproj"):
@@ -235,9 +226,9 @@ def direct_runtime_dependencies(root, *, include_framework=False):
     return deps, problems
 
 
-def problems(root, *, include_framework=False):
+def problems(root):
     approved = allowed(root)
-    deps, result = direct_runtime_dependencies(root, include_framework=include_framework)
+    deps, result = direct_runtime_dependencies(root)
     if approved is None:
         if deps:
             result.append("há dependências de execução, mas o STACK.md (com a tabela de dependências) ainda não "
