@@ -67,12 +67,12 @@ sensitive_paths = ["migrations/**", "src/interface/http/seguranca/**", "src/domi
 # de dependência da stack.
 
 [board]                              # preenchido em F4
+bugs = 27
+execution = 26
+planning = 25
 model = "three-boards"                 # single depois da migração do quadro
 labels = "legacy"                      # v3 depois da migração das labels
 owner = "BrunodosSantosVaz"
-planning = 25
-execution = 26
-bugs = 27
 
 [agents]
 names = ["claude-1", "claude-2", "codex-1"]
