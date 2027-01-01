@@ -7,8 +7,6 @@ on:
   pull_request:
   push:
     branches: [main, develop, 'epico/**', 'release/**']
-  schedule:
-    - cron: '17 6 * * 1'
 
 permissions:
   contents: read
